@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user in the system.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "profilePicture": { "type": "string" },
+        "onlineStatus": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "isAdmin": { "type": "boolean" },
+        "isBanned": { "type": "boolean" }
+      },
+      "required": ["userId", "username", "email"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single chat message.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "type": { "type": "string", "enum": ["text", "image"] }
+      },
+      "required": ["senderId", "timestamp", "type"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A conversation between users, a group, or a community.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "lastMessage": { "type": "string" },
+        "lastMessageTime": { "type": "string", "format": "date-time" },
+        "typing": { "type": "object" },
+        "isGroup": { "type": "boolean" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "isCommunity": { "type": "boolean" },
+        "memberCount": { "type": "number" }
+      },
+      "required": ["participants"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Global application toggles controlled by the admin.",
+      "type": "object",
+      "properties": {
+        "imageSendingEnabled": { "type": "boolean" },
+        "chatbotEnabled": { "type": "boolean" },
+        "registrationEnabled": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and metadata."
+    },
+    "conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Conversation metadata and participants."
+    },
+    "conversations/{conversationId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a conversation."
+    },
+    "admin/settings": {
+      "schema": "AdminSettings",
+      "description": "Global feature flags."
+    }
+  }
+}
